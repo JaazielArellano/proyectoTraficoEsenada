@@ -1,0 +1,91 @@
+Aquí tienes una versión estructurada, limpia y profesional para tu archivo `README.md`, lista para copiar y pegar en tu repositorio:
+
+```markdown
+# 🚀 FastAPI + PostgreSQL API
+
+API RESTful construida con **FastAPI** y conectada a una base de datos **PostgreSQL**, desplegada en un servidor Linux. Este proyecto documenta la configuración del entorno, la conexión a la base de datos, la resolución de incidencias y la validación de endpoints.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+* **Lenguaje:** Python 3
+* **Framework Web:** [FastAPI](https://fastapi.tiangolo.com/)
+* **Servidor ASGI:** [Uvicorn](https://www.uvicorn.org/)
+* **Base de Datos:** PostgreSQL (`psycopg2`)
+* **Gestión de Configuración:** `python-dotenv`
+
+---
+
+## ⚙️ Instalación y Configuración
+
+### 1. Entorno Virtual y Dependencias
+Para mantener las dependencias aisladas del sistema operativo en el servidor Linux, se creó un entorno virtual en la raíz del proyecto:
+
+```bash
+# Crear el entorno virtual
+python3 -m venv .venv
+
+# Activar el entorno virtual
+source .venv/bin/activate
+
+# Instalar dependencias principales
+pip install fastapi uvicorn psycopg2-binary python-dotenv
+
+```
+
+### 2. Variables de Entorno
+
+El archivo `.env` debe ubicarse **en la raíz del proyecto** (`~/Casino/fastapi-postgresql-api/.env`) para que la aplicación pueda cargar las credenciales correctamente:
+
+```env
+DB_USER=efren
+DB_PASSWORD=casino
+DB_NAME=postgres
+DB_HOST=127.0.0.1
+
+```
+
+> ⚠️ **Nota de seguridad:** Asegúrate de incluir `.env` en tu archivo `.gitignore` para no exponer credenciales en el repositorio.
+
+---
+
+## ▶️ Ejecución del Servidor
+
+Para permitir el acceso externo a la API, se inicia Uvicorn escuchando en todas las interfaces de red (`0.0.0.0`) a través del puerto `8000`:
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+```
+
+### Documentación Interactiva (Swagger UI)
+
+Una vez encendido el servidor, la interfaz interactiva queda disponible en:
+
+* **URL:** `http://148.231.239.96:8000/docs`
+
+---
+
+## 📡 Endpoints Principales
+
+| Método | Ruta | Descripción | Respuesta Esperada |
+| --- | --- | --- | --- |
+| `GET` | `/api/datos` | Consulta los registros de la tabla `prueba` (`id: int`). | `200 OK` |
+
+---
+
+## 🐛 Registro de Incidencias Resueltas (Troubleshooting)
+
+Durante la puesta en marcha se identificaron y solucionaron los siguientes problemas:
+
+1. **Archivo `.env` fuera de ruta:**
+* **Problema:** El archivo de variables de entorno se encontraba en `~/Casino/`, impidiendo su lectura.
+* **Solución:** Se movió a la raíz del proyecto (`~/Casino/fastapi-postgresql-api/`).
+
+
+2. **Error `500 Internal Server Error` al consultar datos:**
+* **Problema:** Al probar el endpoint, el servidor arrojaba un error interno por discrepancias con la base de datos.
+* **Diagnóstico:** Mediante un script de inspección sobre `information_schema` en PostgreSQL, se detectó un error tipográfico en el código (`pruebaj` en lugar de `prueba`) y se verificó que la estructura real de la tabla contaba únicamente con la columna `id` (entero).
+* **Solución:** Se actualizaron las consultas SQL y los esquemas de **Pydantic** en `main.py` para sincronizarlos con la tabla `prueba` y el campo `id`, logrando respuestas `200 OK`.
+
