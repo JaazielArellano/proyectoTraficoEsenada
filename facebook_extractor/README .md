@@ -165,3 +165,5 @@ Para cumplir con los estándares requeridos en entornos profesionales y en la ma
 
 **CODIGO FUNCIONANDO**
 no me deja adjuntar imagenes 
+
+![Diagrama de flujo](diagrama.jpeg)
