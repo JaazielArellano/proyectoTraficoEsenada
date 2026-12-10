@@ -194,5 +194,3 @@ if __name__ == "__main__":
     else:
         print("No se pudieron obtener publicaciones desde la API de Apify.")
 
-
-![Diagrama de flujo](diagrama.jpeg)
