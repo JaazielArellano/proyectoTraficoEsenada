@@ -163,7 +163,6 @@ Para cumplir con los estándares requeridos en entornos profesionales y en la ma
 > * **Integración Directa a PostgreSQL:** Implementar el conector psycopg2 o sqlalchemy para insertar automáticamente los registros con confianza alto o medio en la base de datos central.  
 > * **Automatización con Crontab / Task Scheduler:** Programar la ejecución automática del script y en el servidor para ejecutar la ingesta periódicamente
 
-**CODIGO FUNCIONANDO**
-no me deja adjuntar imagenes 
+
 
 ![Diagrama de flujo](diagrama.jpeg)
