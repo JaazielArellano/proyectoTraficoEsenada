@@ -193,3 +193,6 @@ if __name__ == "__main__":
             print("No hay publicaciones nuevas para agregar.")
     else:
         print("No se pudieron obtener publicaciones desde la API de Apify.")
+
+
+![Diagrama de flujo](diagrama.jpeg)
